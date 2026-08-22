@@ -2,8 +2,6 @@
 
 基于 RK3588 的车载 AI 安全监测与语音控制系统（端侧实时感知 — 风险动态累积 — PC 端认知分析 — 分级座舱干预）。
 
-> 本仓库为**核心自研代码**版：仅包含端侧 C/Python 代码、LVGL 自研 UI 层与 PC 端分析服务。第三方依赖（LVGL 图形框架、RKNN Toolkit / rknpu2、RKNN 模型文件等）不入库，按下方说明获取。
-
 ---
 
 ## 项目简介
@@ -71,13 +69,6 @@ driver-safety-monitor/
 
 系统采用端-PC 协同架构，两端需同时运行。
 
-### 端侧依赖（需自行获取）
-
-- RK3588 开发板（Linux），Python 3.8+
-- **RKNN Toolkit + rknpu2**：https://github.com/airockchip/rknn-toolkit2 （模型推理运行时，CMakeLists 引用 `3rdparty/` 目录）
-- **LVGL 图形框架**：https://github.com/lvgl/lvgl （需放置到 `edge/lvgl_display/UI/lvgl/`）
-- YOLOv8n-Pose + RetinaFace 的 RKNN 模型（模型文件不入库，用 `edge/python/convert.py` 从 ONNX 转换）
-
 ### PC 端依赖
 
 - Python 3.8+，Flask，DeepSeek API Key（替换 `pc/start_edge_agent.bat` 中的 `YOUR_DEEPSEEK_API_KEY`）
@@ -91,8 +82,3 @@ cd pc && python edge_agent.py
 # 端侧（一键清场 + 保护期）
 cd edge && ./start_demo.sh
 ```
-
-## 相关链接
-
-- 📄 [作品设计报告](docs/作品设计报告.pdf)
-- 🎬 [Bilibili 演示视频：RK3588端侧AI实时监测 + DeepSeek认知决策](https://www.bilibili.com/video/BV16iM36dEdo/)
